@@ -6,11 +6,20 @@ build-backend = "setuptools.build_meta"
 name = "correction-aware-learning"
 version = "0.1.0"
 description = "Standalone, append-only correction evidence and shadow recurrence core"
+readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [{name = "Nous Research"}]
 dependencies = []
 classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+keywords = ["evaluation", "agent-safety", "correction", "sqlite"]
+
+[project.urls]
+Documentation = "https://github.com/NousResearch/correction-aware-learning#readme"
+Issues = "https://github.com/NousResearch/correction-aware-learning/issues"
+
+[project.scripts]
+correction-aware-learning = "correction_aware_learning.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
