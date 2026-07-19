@@ -21,7 +21,9 @@ recurrence -> invariant check -> count-only public JSON
 
 ## Trust boundaries
 
-The embedding operator is trusted to register opaque trace/session IDs and, through the library only, append reviewed user/operator evidence. The pytest producer is narrowly authorized. Relations require the fixed `structural_operator.v1` producer; retraction sources must be operator events. SQLite is local storage, not an authorization boundary against a host administrator.
+The embedding operator is trusted to register opaque trace/session IDs and, through the library only, append reviewed user/operator evidence. Event source labels (`user`, `verifier`, `operator`, and the other enum values) and the relation producer label are caller assertions unless the embedding host authenticates the actor and channel. The pytest producer is narrowly authorized by command shape; matching a `pytest` executable basename is not binary attestation. Relations require the fixed `structural_operator.v1` producer; retraction sources must be operator-labelled events. SQLite is local storage, not an authorization boundary against a host administrator.
+
+Read-only library queries intentionally return an empty result for a missing database path and do not create a file. The CLI `verify` command has a different contract: it requires an existing package-owned database and rejects missing, incomplete, unrelated, or modified schemas.
 
 `activation_eligible` is descriptive output. No component consumes it to alter runtime behavior. There is no activation implementation.
 
@@ -31,4 +33,4 @@ Opaque IDs, explicit timestamps, UUID5 structural IDs, stable sort order, half-o
 
 ## Compatibility
 
-The runtime uses only Python 3.11+ standard-library modules. SQLite schema and report policy versions are explicit. Public JSON should be treated as versioned; consumers must fail closed on unknown schema versions.
+The runtime uses only Python 3.11+ standard-library modules. SQLite schema and report policy versions are explicit. The count-only guarantee applies to public recurrence projections; fixed command acknowledgements and errors are separate CLI schemas. Public JSON should be treated as versioned; consumers must fail closed on unknown schema versions. No component ingests prompts.

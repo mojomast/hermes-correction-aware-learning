@@ -16,5 +16,5 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 - JSON CLI for initialization, trace registration, pytest capture, recurrence, verification, demo, and version output.
 - Architecture, privacy, security, contribution, and CI documentation.
 
-[Unreleased]: https://github.com/NousResearch/correction-aware-learning/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/NousResearch/correction-aware-learning/releases/tag/v0.1.0
+[Unreleased]: https://github.com/mojomast/hermes-correction-aware-learning/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mojomast/hermes-correction-aware-learning/releases/tag/v0.1.0

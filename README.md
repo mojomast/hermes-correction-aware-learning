@@ -32,7 +32,7 @@ correction-aware-learning verify --db evidence.db
 correction-aware-learning demo
 ```
 
-The CLI intentionally has no generic event append, raw event listing, prompt mutation, lesson activation, or arbitrary relation command. `capture-pytest` recognizes only reviewed direct foreground pytest commands and exit codes 0/1; it discards output and arguments after structural classification.
+The CLI intentionally has no generic event append, raw event listing, prompt mutation, lesson activation, or arbitrary relation command. `capture-pytest` recognizes only reviewed direct foreground pytest commands and exit codes 0/1; it discards output and arguments after structural classification. Recognition of a `pytest` executable basename is structural classification, **not** binary attestation: an embedding host must establish executable identity if that matters to its trust model.
 
 ## Library API
 
@@ -48,7 +48,7 @@ pools = build_contrastive_set(facts)
 
 `EpisodeFact` is frozen and minimal. Values must come from fixed tool/category/taxonomy/outcome allowlists. The contrastive layer does not import Hermes, open databases, accept raw episode payloads, or infer content. It deterministically deduplicates by opaque episode ID, partitions positive/negative/corrected pools, supplies fixed hints, and assigns recurrence to exhaustive half-open bands.
 
-The lower-level append API is available for trusted embedding applications. Inputs are constrained enums, opaque IDs, numeric confidence, and optional SHA-256 digests—never raw user or tool content. See [`docs/architecture.md`](docs/architecture.md).
+The lower-level append API is available for trusted embedding applications. Inputs are constrained enums, opaque IDs, numeric confidence, and optional SHA-256 digests—never raw user or tool content. Source labels (`user`, `verifier`, `operator`, and the other enum values) are caller assertions unless the embedding host authenticates the actor and capture channel. See [`docs/architecture.md`](docs/architecture.md).
 
 ## Recurrence policy
 
@@ -61,11 +61,11 @@ All reports preserve these invariants:
 - `prompt_modified: false`
 - `active_lesson_count: 0`
 
-Public CLI output is count-only and omits identifiers, taxonomy labels, evidence digests, raw text, prompts, commands, and tool results.
+Public **recurrence reports** are count-only and omit identifiers, taxonomy labels, evidence digests, raw text, prompts, commands, and tool results. Other CLI responses contain fixed status or error labels rather than recurrence counts.
 
 ## Demo and verification
 
-`correction-aware-learning demo` creates a temporary database and deterministically checks pytest pass/fail capture, idempotency, strict correction pairing, recurrence eligibility, retraction downgrade/recovery, privacy canaries, and count-only projection.
+`correction-aware-learning demo` creates a temporary database and deterministically checks pytest pass/fail capture, idempotency, strict correction pairing, recurrence eligibility, retraction downgrade/recovery, privacy canaries, and count-only projection. Library read APIs treat a missing path as an empty store without creating it; `verify` instead rejects a missing path because it verifies an existing owned database.
 
 For development:
 
@@ -78,7 +78,7 @@ python -m build
 
 ## Non-goals
 
-This is **not** an online learner, autonomous self-modification system, training pipeline, prompt manager, policy engine, telemetry collector, raw transcript store, generic event log, or activation service. It does not decide what an agent should do and does not read Hermes state or payloads.
+This is **not** an online learner, autonomous self-modification system, training pipeline, prompt manager, policy engine, telemetry collector, raw transcript store, generic event log, prompt-ingestion system, or activation service. It does not decide what an agent should do, ingest prompts, or read Hermes state or payloads.
 
 ## Documentation
 

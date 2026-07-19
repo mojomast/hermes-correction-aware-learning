@@ -17,7 +17,7 @@ Raw user text, prompts, model responses, shell output, pytest output, environmen
 
 ## Output boundary
 
-The public recurrence projection and CLI emit aggregate counts and fixed safety flags. They omit lessons, taxonomy labels, all store identifiers, digests, command strings, and payloads. The deterministic demo places canaries in ignored inputs and verifies none appear in its result.
+The public recurrence projection emits aggregate counts and fixed safety flags. The count-only claim applies specifically to recurrence reports; other CLI commands emit fixed acknowledgements or error classes. Recurrence output omits lessons, taxonomy labels, all store identifiers, digests, command strings, and payloads. The deterministic demo places canaries in ignored inputs and verifies none appear in its result. The package does not ingest prompts.
 
 ## Threat model and limitations
 

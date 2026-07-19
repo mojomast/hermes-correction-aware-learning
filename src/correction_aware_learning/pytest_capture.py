@@ -8,7 +8,12 @@ FOREGROUND_PYTEST_PRODUCER="foreground_pytest.v1"
 OPAQUE=re.compile(r"^[A-Za-z0-9._:-]{1,256}$")
 PYTHON=re.compile(r"^python(?:3(?:\.\d+)?)?$")
 SHELL=frozenset(";&|<>`$\n\r\x00")
-NONEXEC=frozenset({"--help","-h","--version","--collect-only","--co","--fixtures","--funcargs","--markers","--setup-plan","--setup-only","--setup-show","--trace-config"})
+NONEXEC=frozenset({
+    "--help","-h","--version","--collect-only","--collectonly","--co",
+    "--fixtures","--funcargs","--fixtures-per-test","--fixturespertest","--markers",
+    "--setup-plan","--setupplan","--setup-only","--setuponly",
+    "--setup-show","--setupshow","--trace-config","--traceconfig",
+})
 @dataclass(frozen=True)
 class PytestCommandReview: accepted:bool; grammar_version:str="direct_pytest.v1"
 @dataclass(frozen=True)
