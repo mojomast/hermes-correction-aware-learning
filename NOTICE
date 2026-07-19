@@ -1,0 +1,7 @@
+Correction-Aware Learning Core
+Copyright (c) 2026 Nous Research. Licensed under the MIT License.
+
+Provenance notice: this is a clean standalone implementation informed by the
+behavioral contracts of the Hermes correction-aware shadow-learning release.
+No Hermes source tree, history, runtime imports, default paths, prompts, CLI,
+or documentation are included in this repository.

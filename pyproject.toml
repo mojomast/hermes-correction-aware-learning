@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "correction-aware-learning"
+version = "0.1.0"
+description = "Standalone, append-only correction evidence and shadow recurrence core"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Nous Research"}]
+dependencies = []
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
